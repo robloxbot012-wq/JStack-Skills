@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jstack-skills",
+  "displayName": "JStack Skills",
+  "version": "1.2.0",
+  "description": "JStack skills, rules, guidelines, and agents for Cursor and Antigravity. Omits the Local-Aide runtime, WPF monitor dashboard, and Auto-Graphify engine.",
+  "author": {
+    "name": "robloxbot012-wq"
+  },
+  "repository": "https://github.com/robloxbot012-wq/JStack-Skills",
+  "license": "MIT",
+  "keywords": [
+    "jstack",
+    "jstack-skills",
+    "pstack",
+    "poteto-mode",
+    "apple-design",
+    "newproject",
+    "rules",
+    "guidelines",
+    "skills"
+  ]
+}

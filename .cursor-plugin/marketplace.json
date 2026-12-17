@@ -1,0 +1,19 @@
+{
+  "name": "jstack-skills",
+  "owner": {
+    "name": "robloxbot012-wq"
+  },
+  "metadata": {
+    "description": "JStack skills, rules, guidelines, and agents for Cursor marketplace import. Omits the Local-Aide runtime, WPF monitor dashboard, and Auto-Graphify engine.",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "jstack-skills",
+      "displayName": "JStack Skills",
+      "source": "./",
+      "description": "JStack skills, rules, guidelines, and agents for Cursor marketplace import. Omits the Local-Aide runtime, WPF monitor dashboard, and Auto-Graphify engine.",
+      "version": "1.2.0"
+    }
+  ]
+}
