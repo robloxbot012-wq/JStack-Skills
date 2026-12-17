@@ -1,8 +1,8 @@
 {
   "name": "jstack-skills",
   "displayName": "JStack Skills",
-  "version": "1.2.0",
-  "description": "JStack skills, rules, guidelines, and agents for Cursor marketplace import. Omits the Local-Aide runtime, WPF monitor dashboard, and Auto-Graphify engine.",
+  "version": "1.3.0",
+  "description": "JStack skills, rules, guidelines, agents, and native Prompt Translator layer for Cursor (Local, Remote, Cloud) and Antigravity. Omits the Local-Aide runtime, WPF monitor dashboard, and Auto-Graphify engine.",
   "author": {
     "name": "robloxbot012-wq"
   },
@@ -13,11 +13,14 @@
     "jstack-skills",
     "pstack",
     "poteto-mode",
+    "prompt-translator",
     "apple-design",
     "newproject",
     "rules",
     "guidelines",
     "skills"
   ],
-  "category": "developer-tools"
+  "category": "developer-tools",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
 }
