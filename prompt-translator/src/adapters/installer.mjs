@@ -1,4 +1,5 @@
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   readdirSync,
@@ -53,6 +54,22 @@ export function buildSpaceSafeCommand({
     return {
       command: `${nodeExe} "${scriptPath}"${suffix}`,
       shimCreated: null,
+    };
+  }
+
+  if (process.platform !== "win32") {
+    const posixShim = shimPath.replace(/\.cmd$/i, ".sh");
+    const shimBody = `#!/usr/bin/env sh\nexec "${nodeExe}" "${scriptPath}"${suffix} "$@"\n`;
+    if (!dryRun) {
+      atomicWriteFileSync(posixShim, shimBody);
+      try {
+        chmodSync(posixShim, 0o755);
+      } catch {}
+    }
+    const invokeTarget = relativeShim && /\s/.test(posixShim) ? relativeShim.replace(/\.cmd$/i, ".sh") : posixShim;
+    return {
+      command: /\s/.test(invokeTarget) ? `"${invokeTarget}"` : invokeTarget,
+      shimCreated: posixShim,
     };
   }
 

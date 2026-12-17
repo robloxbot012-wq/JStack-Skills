@@ -194,11 +194,23 @@ export function loadRuntimeConfig(opts = {}) {
       ? { url: rawRemoteUrl, token: remoteToken }
       : null;
 
+  const explicitMode = String(process.env.PROMPT_TRANSLATOR_MODE || userCfg.mode || "")
+    .trim()
+    .toLowerCase();
+  const isCloud =
+    explicitMode === "cloud" ||
+    process.env.CURSOR_CLOUD_AGENT === "1" ||
+    Boolean(process.env.CURSOR_AGENT_ID) ||
+    Boolean(process.env.CURSOR_CLOUD) ||
+    process.env.CODESPACES === "true" ||
+    process.env.GITHUB_CODESPACES === "true";
+
   return {
     homeDir,
     configPath: cfgPath,
     localAideRoot,
     enabled,
+    isCloud,
     model,
     hosts,
     ollamaPort: Number.isFinite(ollamaPort) && ollamaPort > 0 ? ollamaPort : DEFAULT_OLLAMA_PORT,

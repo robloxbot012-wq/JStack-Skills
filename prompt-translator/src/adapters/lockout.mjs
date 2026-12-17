@@ -80,7 +80,7 @@ export function httpJson(urlStr, { method = "GET", headers = {}, timeoutMs = 400
 }
 
 async function queryMonitorTrainingStatus(config) {
-  if (process.env.LOCAL_AIDE_FORCE_REMOTE !== "1") {
+  if (!config.isCloud && process.env.LOCAL_AIDE_FORCE_REMOTE !== "1") {
     for (const host of config.hosts) {
       const timeoutMs = host === "127.0.0.1" ? 150 : 350;
       const res = await httpJson(`http://${host}:${config.monitorPort}/stats`, { timeoutMs });

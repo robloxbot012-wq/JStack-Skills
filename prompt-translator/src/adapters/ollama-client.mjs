@@ -67,7 +67,7 @@ export async function resolveOllamaEndpoints(config, opts = {}) {
     return candidates;
   }
 
-  if (process.env.LOCAL_AIDE_FORCE_REMOTE !== "1" && Array.isArray(config.hosts) && config.hosts.length > 0) {
+  if (!config.isCloud && process.env.LOCAL_AIDE_FORCE_REMOTE !== "1" && Array.isArray(config.hosts) && config.hosts.length > 0) {
     const hosts = [...config.hosts];
     if (hosts[0] === "127.0.0.1") {
       if (!excluded.has("127.0.0.1") && (await checkTcpPort("127.0.0.1", config.ollamaPort, 150))) {

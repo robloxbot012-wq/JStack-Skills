@@ -55,12 +55,33 @@ Zero-dependency Node.js prompt translation layer wired natively for both hosts:
 └── README.md
 ```
 
-## Importing into Cursor
+## Setup Across All Cursor Modes
 
-Import this repository directly in Cursor via **Settings -> Plugins / Marketplace** using the GitHub repository URL:
+### 1. Cursor Cloud Mode (Marketplace / Plugin Import)
+Import this repository directly in Cursor via **Settings -> Plugins / Marketplace** using:
 
 ```text
 https://github.com/robloxbot012-wq/JStack-Skills
 ```
 
-For **Cursor Cloud / Remote** modes, optionally add `LOCAL_AIDE_URL` and `LOCAL_AIDE_TOKEN` to your Cloud Agent / remote environment secrets so `prompt-translator` can reach your HTTPS Ollama tunnel.
+- `.cursor-plugin/plugin.json` automatically wires `hooks/hooks.json` (`beforeSubmitPrompt`), `.mcp.json` (`prompt-translator` MCP), all 64 `skills/`, 3 `rules/`, and 3 `agents/`.
+- **With remote `qwen4` tunnel:** Add `LOCAL_AIDE_URL` (or `PROMPT_TRANSLATOR_OLLAMA_URL`) and `LOCAL_AIDE_TOKEN` under **Cursor Dashboard -> Cloud Agents -> Secrets**. `prompt-translator` automatically skips LAN probes in Cloud Mode and calls your HTTPS tunnel directly.
+- **Without a remote tunnel:** Cloud Mode skips dead LAN timeouts (`<50ms`) and hands off cleanly to the active cloud model via `get_translated_prompt`.
+
+### 2. Cursor Local Mode (Windows)
+```powershell
+git clone https://github.com/robloxbot012-wq/JStack-Skills.git
+cd JStack-Skills
+node scripts/install-cursor.mjs --verify
+```
+
+### 3. Cursor on Ubuntu / Linux (Local, WSL, or Remote-SSH)
+Requires Node.js v22+ (optional clipboard packages: `wl-clipboard` on Wayland or `xclip`/`xsel` on X11):
+
+```bash
+git clone https://github.com/robloxbot012-wq/JStack-Skills.git
+cd JStack-Skills
+node scripts/install-cursor.mjs --verify
+# Optional: point off-LAN Ubuntu machines to your HTTPS Ollama tunnel:
+# node scripts/install-cursor.mjs --remote-url https://your-tunnel.example.com --remote-token YOUR_TOKEN --verify
+```

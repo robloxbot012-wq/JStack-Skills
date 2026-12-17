@@ -30,6 +30,54 @@ export async function copyToClipboard(text) {
     }
   }
 
+  if (process.platform === "darwin") {
+    try {
+      const res = spawnSync("pbcopy", [], {
+        input: Buffer.from(value, "utf8"),
+        timeout: CLIP_TIMEOUT_MS,
+      });
+      if (!res.error && res.status === 0) {
+        return { ok: true, method: "pbcopy", error: null };
+      }
+      return { ok: false, method: "pbcopy", error: res.error?.message || `exit ${res.status}` };
+    } catch (err) {
+      return { ok: false, method: "pbcopy", error: err?.message || "pbcopy failed" };
+    }
+  }
+
+  if (process.platform === "linux") {
+    if (!process.env.WAYLAND_DISPLAY && !process.env.DISPLAY) {
+      return { ok: false, method: "headless", error: "No graphical display (headless/cloud)" };
+    }
+    const candidates = process.env.WAYLAND_DISPLAY
+      ? [
+          ["wl-copy", []],
+          ["xclip", ["-selection", "clipboard"]],
+          ["xsel", ["--clipboard", "--input"]],
+        ]
+      : [
+          ["xclip", ["-selection", "clipboard"]],
+          ["xsel", ["--clipboard", "--input"]],
+          ["wl-copy", []],
+        ];
+    for (const [cmd, args] of candidates) {
+      try {
+        const res = spawnSync(cmd, args, {
+          input: Buffer.from(value, "utf8"),
+          timeout: CLIP_TIMEOUT_MS,
+        });
+        if (!res.error && res.status === 0) {
+          return { ok: true, method: cmd, error: null };
+        }
+      } catch {}
+    }
+    return {
+      ok: false,
+      method: "linux_unavailable",
+      error: "No Linux clipboard tool found (install wl-clipboard, xclip, or xsel)",
+    };
+  }
+
   if (process.platform !== "win32") {
     return { ok: false, method: "unsupported_os", error: `Unsupported platform ${process.platform}` };
   }
