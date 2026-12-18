@@ -36,7 +36,7 @@ description: Full reference manual for local-aide MCP tools, /swarm Stage 1-2 ro
 ## 2. `/swarm` & `/orchestrate` Routing (Stage 1-2)
 
 ### Stage 1: Mandatory Local First
-- **Rule**: The first 4 sub-agents **MUST** be local `qwen4` agents via `local_agent_start`.
+- **Rule**: The first 5 sub-agents **MUST** be local `qwen4` agents via `local_agent(action="start", ...)` (backed by ServerPC's 5-slot native C++ `llama-server` + `llama-router`).
 - **Task Selection**: Assign **long, tedious, easy, high-token-volume** tasks (CRUD, boilerplate, bulk renames, docs, unit tests).
 - **Constraint**: Never waste local slots on quick 5-second chores. Cloud workers are blocked until Stage 1 is active.
 
@@ -48,8 +48,8 @@ description: Full reference manual for local-aide MCP tools, /swarm Stage 1-2 ro
 ## 3. Environment & Cache-Shield Limits
 
 ### Environments
-- **ServerPC (Windows Local)**: Auto-detects `127.0.0.1:11434`.
-- **Non-ServerPC (LAN / Ubuntu on LAN)**: Uses local SHA256 cache first, then LAN/Tailscale Ollama host (`192.168.137.1` / `192.168.1.29` / `100.68.207.44`).
+- **ServerPC (Windows Local)**: Auto-detects `127.0.0.1:11434` (`llama-router.mjs` -> native C++ `llama-server.exe` on `127.0.0.1:11436`, 5 unified-KV slots).
+- **Non-ServerPC (LAN / Remote)**: Uses local SHA256 cache first, then direct LAN host (`192.168.137.1` / `192.168.1.29`) or authenticated HTTPS Cloudflare tunnel (`LOCAL_AIDE_URL` + `LOCAL_AIDE_TOKEN`).
 - **Cursor Cloud Mode / Standalone Ubuntu**: `local-aide` MCP is intentionally omitted from `JStack-Skills`; when `local_*` tools are absent, fall back directly to native Cursor tools and `Task` subagents.
 
 ### Cache-Shield & Anti-Hang
