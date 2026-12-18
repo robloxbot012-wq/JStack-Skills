@@ -1,12 +1,16 @@
-# JStack Skills
+# JStack-Skills
 
-Standalone **skills, rules, guidelines, agents, and native Prompt Translator layer** from [JStack](https://github.com/robloxbot012-wq/JStack), packaged cleanly for **Cursor** (Local, Remote-SSH/WSL, and Cloud) and **Antigravity**.
+Unified **skills (66 total), rules, guidelines, agents, and native Prompt Translator v2** packaged cleanly for **Cursor** (Local, Remote-SSH/WSL, and Cloud) and **Antigravity**.
 
-This repository intentionally omits the Local-Aide runtime/MCP server, WPF monitor dashboard, Qwen4 LoRA training stack, and Auto-Graphify engine. For the full stack, see [robloxbot012-wq/JStack](https://github.com/robloxbot012-wq/JStack).
+> **Part of the 4-Repo AI Stack:**
+> 1. **[local-aide-server](https://github.com/robloxbot012-wq/local-aide-server)** — Windows Server PC optimization (RAM cleanup, zero-sleep/PCIe power tuning, LAN firewall, health diagnostics)
+> 2. **[local-aide](https://github.com/robloxbot012-wq/local-aide)** — 5-slot native C++ `llama-server` engine, MCP server, token-saving hooks, 5-slot WPF Monitor & nightly LoRA trainer
+> 3. **[JStack-Skills](https://github.com/robloxbot012-wq/JStack-Skills)** *(this repo)* — Unified skills, rules, agents, `/bro`, `/newproject`, `/grill-me` & Prompt Translator for Cursor & Antigravity
+> 4. **[graphify](https://github.com/robloxbot012-wq/graphify)** — Deterministic AST codebase knowledge graph
 
 ## What's Included
 
-### Skills & Guidelines (`skills/` — 64 total)
+### Skills & Guidelines (`skills/` — 66 total)
 
 - **Core Workflows & Playbooks (38):**
   `poteto-mode`, `poteto-help`, `setup-pstack`, `architect`, `arena`, `swarm`, `newproject`, `grill-me`, `interrogate`, `blast-radius`, `automate-me`, `benchmark-checklist`, `tdd`, `statechart`, `unslop`, `no-comments`, `no-prose`, `bro`, `correct`, `figure-it-out`, `how`, `why`, `in-your-own-words`, `ketchup`, `ketchup-video`, `make-bot-ui`, `recall`, `reflect`, `reframe`, `sharpen`, `show-me-your-work`, `teach`, `technical-writing`, `typescript-best-practices`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`
