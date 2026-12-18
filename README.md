@@ -1,6 +1,6 @@
 # JStack-Skills
 
-Unified **skills (66 total), rules, guidelines, agents, and native Prompt Translator v2** packaged cleanly for **Cursor** (Local, Remote-SSH/WSL, and Cloud) and **Antigravity**.
+Unified **skills (67 total), rules, guidelines, agents, and native Prompt Translator v2** packaged cleanly for **Cursor** (Local, Remote-SSH/WSL, and Cloud) and **Antigravity**.
 
 > **Part of the 4-Repo AI Stack:**
 > 1. **[local-aide-server](https://github.com/robloxbot012-wq/local-aide-server)** — Windows Server PC optimization (RAM cleanup, zero-sleep/PCIe power tuning, LAN firewall, health diagnostics)
@@ -10,10 +10,10 @@ Unified **skills (66 total), rules, guidelines, agents, and native Prompt Transl
 
 ## What's Included
 
-### Skills & Guidelines (`skills/` — 66 total)
+### Skills & Guidelines (`skills/` — 67 total)
 
-- **Core Workflows & Playbooks (38):**
-  `poteto-mode`, `poteto-help`, `setup-pstack`, `architect`, `arena`, `swarm`, `newproject`, `grill-me`, `interrogate`, `blast-radius`, `automate-me`, `benchmark-checklist`, `tdd`, `statechart`, `unslop`, `no-comments`, `no-prose`, `bro`, `correct`, `figure-it-out`, `how`, `why`, `in-your-own-words`, `ketchup`, `ketchup-video`, `make-bot-ui`, `recall`, `reflect`, `reframe`, `sharpen`, `show-me-your-work`, `teach`, `technical-writing`, `typescript-best-practices`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`
+- **Core Workflows & Playbooks (39):**
+  `poteto-mode`, `poteto-help`, `setup-pstack`, `persistent`, `architect`, `arena`, `swarm`, `newproject`, `grill-me`, `interrogate`, `blast-radius`, `automate-me`, `benchmark-checklist`, `tdd`, `statechart`, `unslop`, `no-comments`, `no-prose`, `bro`, `correct`, `figure-it-out`, `how`, `why`, `in-your-own-words`, `ketchup`, `ketchup-video`, `make-bot-ui`, `recall`, `reflect`, `reframe`, `sharpen`, `show-me-your-work`, `teach`, `technical-writing`, `typescript-best-practices`, `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`
 - **Design & Local-Aide Reference (2):**
   - `apple-design`: Apple Human Interface Guidelines review, audit, and UI/UX design skill.
   - `local-aide`: Reference manual for Local-Aide MCP tools and `/swarm` routing.
