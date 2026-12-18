@@ -11,18 +11,20 @@ description: Full reference manual for local-aide MCP tools, /swarm Stage 1-2 ro
 - **Purpose**: Inspect repo structure, read large files, search code, and analyze diffs.
 - **Modes**:
   - `mode="repomap"`: Instant directory tree (0 LLM tokens).
-  - `mode="read"`: Smart file reading with optional query filtering.
+  - `mode="read_smart"`: Smart file reading (`<=150L`/skeleton/query filtering).
+  - `mode="skeleton"`: Structural outline of files.
   - `mode="search"`: Workspace-wide grep with short-circuiting.
   - `mode="investigate"`: Automatically consumes `graphify-out/graph.json` for architecture/symbol lookups.
-  - `mode="diff"`: Analyze git diffs.
+  - `mode="diff"` / `mode="code_review"` / `mode="compact"`: Analyze git diffs, review code, or compact large text.
 
 ### `local_execute`
 - **Purpose**: Run commands, write/edit files, and perform git operations locally.
-- **Actions**:
-  - `run`: Execute shell commands with log triage.
-  - `write`: Author new files (boilerplate, tests, scripts).
-  - `edit`: Apply surgical or multi-line edits atomically.
-  - `git`: Commit, push, or manage branches.
+- **Modes**:
+  - `mode="run_triage"`: Execute shell commands with log triage.
+  - `mode="write_file"`: Author new files (boilerplate, tests, scripts).
+  - `mode="edit_file"` / `mode="apply_patch"`: Apply surgical or batched edits with optional syntax check.
+  - `mode="test_fix_loop"`: Run test/fix loop locally.
+  - `mode="git"`: Stage, commit, push, or check status.
 
 ### `local_agent`
 - **Purpose**: Spawn and manage local `qwen4` sub-agents for parallel work.
@@ -46,9 +48,9 @@ description: Full reference manual for local-aide MCP tools, /swarm Stage 1-2 ro
 ## 3. Environment & Cache-Shield Limits
 
 ### Environments
-- **ServerPC**: Auto-detects `127.0.0.1:11434`.
-- **Non-ServerPC (LAN)**: Uses local SHA256 cache (`C:\Users\Jaydon\local-aide\state\cache\`) first, then `192.168.137.1:11434`.
-- **Zero NAS Dependency**: All operations run from local disk or LAN.
+- **ServerPC (Windows Local)**: Auto-detects `127.0.0.1:11434`.
+- **Non-ServerPC (LAN / Ubuntu on LAN)**: Uses local SHA256 cache first, then LAN/Tailscale Ollama host (`192.168.137.1` / `192.168.1.29` / `100.68.207.44`).
+- **Cursor Cloud Mode / Standalone Ubuntu**: `local-aide` MCP is intentionally omitted from `JStack-Skills`; when `local_*` tools are absent, fall back directly to native Cursor tools and `Task` subagents.
 
 ### Cache-Shield & Anti-Hang
 - **Hard Caps**: 60s (single), 90s (multi-file).
